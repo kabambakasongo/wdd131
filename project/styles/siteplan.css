@@ -27,8 +27,7 @@ body {
 }
 
 h1,
-h2,
-h3 {
+h2 {
   color: var(--navy);
   font-family: var(--font-heading);
   line-height: 1.25;
@@ -44,11 +43,6 @@ h2 {
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--blue);
   font-size: 1.3rem;
-}
-
-h3 {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1.05rem;
 }
 
 p,
@@ -128,6 +122,13 @@ a {
   background: var(--white);
 }
 
+.wireframe figcaption {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 .frame-bar,
 .frame-block {
   display: grid;
@@ -170,4 +171,12 @@ a {
 
 .wide .frame-three {
   grid-template-columns: repeat(3, 1fr);
+}
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
 }

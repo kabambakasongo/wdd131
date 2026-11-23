@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Confirmation | WDD 131</title>
+    <meta name="description" content="Confirmation page for the WDD 131 product review form with a running count of completed reviews.">
+    <meta name="author" content="Kabamba Kasongo Ledoux">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/form.css">
+    <script src="scripts/review.js" defer></script>
+    <script src="scripts/getdates.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="eyebrow">WDD 131 · Week 05 Assignment</p>
+            <h1>Review Submitted</h1>
+            <p class="tagline">Thanks for sharing your experience.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="confirmation-card">
+            <h2>Your review is in</h2>
+            <p>The product review form submitted successfully.</p>
+            <p class="count-line">Reviews completed: <strong id="review-count" aria-live="polite">0</strong></p>
+            <a class="back-link" href="form.html">Write another review</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="currentyear"></span> Kabamba Kasongo Ledoux, Democratic Republic of the Congo</p>
+        <p id="lastModified"></p>
+    </footer>
+</body>
+
+</html>
