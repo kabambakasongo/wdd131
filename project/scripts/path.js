@@ -56,12 +56,44 @@ function buildSummary(data) {
   `;
 }
 
-function showSavedPreferences() {
+function loadSavedPreferences() {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (!stored) {
+    return null;
+  }
+
+  try {
+    const data = JSON.parse(stored);
+    const hasValidShape =
+      data &&
+      typeof data.name === `string` &&
+      typeof data.email === `string` &&
+      typeof data.experience === `string` &&
+      typeof data.interest === `string` &&
+      typeof data.goal === `string` &&
+      typeof data.newsletter === `boolean` &&
+      Object.prototype.hasOwnProperty.call(recommendations, data.interest) &&
+      typeof recommendations[data.interest].topic === `string`;
+
+    if (!hasValidShape) {
+      localStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+
+    return data;
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
+}
+
+function showSavedPreferences() {
+  const data = loadSavedPreferences();
+  if (!data) {
+    savedBox.hidden = true;
     return;
   }
-  const data = JSON.parse(stored);
+
   savedBox.innerHTML = buildSummary(data);
   savedBox.hidden = false;
 }

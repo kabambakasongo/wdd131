@@ -65,7 +65,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--cyan);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 
@@ -287,6 +287,27 @@ main {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.lazy-figure {
+  margin: 1.5rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.lazy-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem;
+}
+
+.lazy-figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .filter-bar {
@@ -515,6 +536,12 @@ footer p {
 
 footer a {
   color: var(--cyan);
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+footer a:focus-visible {
+  outline-color: var(--white);
 }
 
 @media (max-width: 759px) {

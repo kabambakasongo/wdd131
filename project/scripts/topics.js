@@ -105,9 +105,12 @@ function filterTopics(category) {
 }
 
 filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+  button.addEventListener(`click`, () => {
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle(`active`, isActive);
+      item.setAttribute(`aria-pressed`, `${isActive}`);
+    });
     renderTopics(filterTopics(button.dataset.category));
   });
 });
